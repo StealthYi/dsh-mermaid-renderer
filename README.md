@@ -2,7 +2,11 @@
 
 DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图。
 
-当前正式版本：**1.0.0**；当前预发布版本：**1.1.0-beta.2**。版本规则见 `VERSIONING.md`。
+当前正式版本：**1.0.0**；当前预发布版本：**1.1.0-beta.3**。版本规则见 `VERSIONING.md`。
+
+包名：`@stealthyi/dsh-mermaid-renderer`。支持 DSH `0.3.0-rc.2` 至 `0.4.x`；已在 DSH `0.4.0-alpha.2` 验证。升级与包名迁移见 `UPGRADE_0.4.md`。
+
+当前 DSH `0.4.0-alpha.2` 安装验证通过：无版本兼容警告，对话、Markdown 内联渲染和工具面板注册均已激活。
 
 ## 功能
 
@@ -16,9 +20,9 @@ DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图
 
 ## 安装与启用
 
-在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本插件目录即可安装并启用。它也会出现在插件列表中，名称为 **Mermaid 图表工具**。
+在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本插件目录即可安装并启用。插件名为 **Mermaid 图表工具**，包名为 `@stealthyi/dsh-mermaid-renderer`。
 
-构建产物 `client.js` 已包含 Mermaid 等运行依赖，DSH 官方 Markdown primitives 由宿主提供；不需要额外运行 `npm install` 或启动其他服务。安装后若当前页面尚未显示插件，刷新一次即可。
+构建产物 `client.js` 已包含 Mermaid 等运行依赖，DSH 官方 Markdown primitives 由宿主提供；不需要额外运行 `npm install` 或启动其他服务。支持 DSH `^0.3.0-rc.2 || ^0.4.0-alpha.2`，安装后若当前页面尚未显示插件，刷新一次即可。
 
 ## 使用
 

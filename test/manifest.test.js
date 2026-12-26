@@ -8,10 +8,11 @@ const json = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'
 
 test('bundle manifest declares a compatible Web Client and complete resources', async () => {
   const manifest = await json('package.json')
-  assert.equal(manifest.name, '@local/dsh-mermaid-renderer')
+  assert.equal(manifest.name, '@stealthyi/dsh-mermaid-renderer')
   assert.equal(manifest.dsh.client.platform, 'web')
   assert.equal(manifest.dsh.client.immediately, true)
   assert.ok(manifest.engines.dsh.includes('0.3.0-rc.2'))
+  assert.ok(manifest.engines.dsh.includes('0.4.0-alpha.2'))
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   for (const path of ['index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'ACCEPTANCE.md']) {
     assert.ok((await stat(new URL(path, root))).isFile())
@@ -29,7 +30,7 @@ test('bundle manifest declares a compatible Web Client and complete resources', 
 test('generated client registers only through the DSH module loader', async () => {
   const source = await readFile(new URL('client.js', root), 'utf8')
   assert.match(source, /__ModuleLoader__\.load/u)
-  assert.match(source, /@local\/dsh-mermaid-renderer/u)
+  assert.match(source, /@stealthyi\/dsh-mermaid-renderer/u)
   assert.match(source, /factory\(require\)/u)
   assert.match(source, /require\(["']@deepseek-ai\/dsh-client-ui-primitives\/client/u)
   const manifest = await json('package.json')

@@ -5,4 +5,4 @@
 - 测试开发版使用 `-beta.N` 后缀，例如 `1.1.0-beta.1`。
 - `dev` 分支承载开发和 beta，`main` 对应稳定代码和正式 Release。
 - 当前测试版验证通过后，去掉 `-beta.N` 后缀，发布对应的正式版本，例如 `1.1.0`。
-- 当前 1.0.0 为正式版；1.1.0 因 Harness Client primitives 升级兼容风险，先以 `1.1.0-beta.2` 预发布验证。
+- 当前 1.0.0 为正式版；1.1.0 因 Harness Client primitives 升级兼容风险，先以 `1.1.0-beta.3` 预发布验证，并兼容 DSH 0.3/0.4。

@@ -11,6 +11,7 @@ export const PLUGIN_CSS = `
 }
 .dshmmd-chat{min-width:0}
 .dshmmd-chat>.dshmmd-card{margin:0}
+.dshmmd-document-fence>.dshmmd-card{margin:0}
 .dshmmd-card{box-sizing:border-box;min-width:0;margin:12px 0;border:1px solid var(--dshmmd-line);border-radius:var(--dsw-radius-md,8px);background:var(--dshmmd-surface);overflow:hidden;color:var(--dshmmd-ink);container-type:inline-size}
 .dshmmd-card *{box-sizing:border-box}
 .dshmmd-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:38px;padding:4px 8px 4px 11px;border-bottom:1px solid var(--dshmmd-line);background:var(--dshmmd-blue-pale)}

@@ -8,18 +8,21 @@ import { paletteFromElement } from './renderer.js'
 import { friendlyRenderError, mermaidMarkdown } from './utils.js'
 
 const h = React.createElement
-const DRAFT_PREFIX = '@local/dsh-mermaid-renderer/workbench/'
+const DRAFT_PREFIX = '@stealthyi/dsh-mermaid-renderer/workbench/'
+const LEGACY_DRAFT_PREFIX = '@local/dsh-mermaid-renderer/workbench/'
 
 function readDraft(sessionId, draftScope) {
   try {
-    return window.localStorage.getItem(makeDraftKey(sessionId, draftScope)) ?? DEFAULT_MERMAID_SOURCE
+    return window.localStorage.getItem(makeDraftKey(sessionId, draftScope))
+      ?? window.localStorage.getItem(makeDraftKey(sessionId, draftScope, LEGACY_DRAFT_PREFIX))
+      ?? DEFAULT_MERMAID_SOURCE
   } catch {
     return DEFAULT_MERMAID_SOURCE
   }
 }
 
-function makeDraftKey(sessionId, draftScope) {
-  return DRAFT_PREFIX + String(sessionId ?? 'default') + '/' + String(draftScope ?? 'default')
+function makeDraftKey(sessionId, draftScope, prefix = DRAFT_PREFIX) {
+  return prefix + String(sessionId ?? 'default') + '/' + String(draftScope ?? 'default')
 }
 
 export function MermaidWorkbenchTitle({ t }) {

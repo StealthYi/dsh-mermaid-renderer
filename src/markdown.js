@@ -26,13 +26,13 @@ function OfficialMermaidMarkdownBody({ props, Original, engine, t, primitives })
   }), [props.t])
   const renderCode = React.useCallback(fence => {
     if (isMermaidCodeBlock(fence.lang)) {
-      return h(MermaidDiagram, {
+      return h('div', { className: 'dshmmd-document-fence' }, h(MermaidDiagram, {
         code: fence.code,
         streaming: fence.streaming,
         engine,
         useDocumentPortal: props.useDocumentPortal,
         t,
-      })
+      }))
     }
     if (previousRenderCode) return previousRenderCode(fence)
     if (fence.lang === 'math' && !fence.streaming) return h(FenceMathBlock, { code: fence.code })
