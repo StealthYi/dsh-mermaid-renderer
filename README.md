@@ -1,6 +1,6 @@
 # DSH Mermaid 图表工具
 
-正式版本为 **1.0.0**；当前 `dev` 分支测试版本为 **1.1.0-beta.1**。版本规则见 `VERSIONING.md`。
+正式版本为 **1.0.0**；`dev` 分支准备发布 **1.1.0**。版本规则见 `VERSIONING.md`。
 
 一个可安装、可启用的 DSH Web/Desktop 插件，在对话和右侧 Markdown 文件预览中将 Mermaid 代码块渲染为 SVG。
 

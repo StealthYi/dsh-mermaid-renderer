@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-mermaid-renderer",
-  "version": "1.1.0-beta.1",
+  "version": "1.1.0",
   "private": true,
   "description": "在 DSH 对话和 Markdown 文档中本地渲染 Mermaid 图表，提供源码编辑、实时预览和 SVG/PNG 导出的工具面板。",
   "type": "module",
@@ -27,6 +27,7 @@
     "THIRD_PARTY_NOTICES.md",
     "ACCEPTANCE.md",
     "RELEASE_NOTES.md",
+    "RELEASE_NOTES_1.1.0.md",
     "BETA_NOTES.md",
     "VERSIONING.md",
     "icon.svg"
