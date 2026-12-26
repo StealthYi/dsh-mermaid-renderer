@@ -28,7 +28,7 @@ test('Chinese and English workbench dictionaries have identical complete keys', 
     assert.equal(typeof dictionary['workbench.copyMarkdown'], 'string')
     assert.equal(typeof dictionary['workbench.downloadPng'], 'string')
     assert.equal(typeof dictionary['diagram.fullScreen'], 'string')
-    assert.equal(typeof dictionary['document.retryImage'], 'string')
+    assert.equal(typeof dictionary['document.inlineRenderFailed'], 'string')
     assert.ok(Object.values(dictionary).every(value => typeof value === 'string' && value.length > 0))
   }
 })
