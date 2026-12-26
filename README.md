@@ -4,7 +4,7 @@ DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图
 
 当前正式版本：**1.0.0**；当前预发布版本：**1.1.0-beta.3**。版本规则见 `VERSIONING.md`。
 
-包名：`@stealthyi/dsh-mermaid-renderer`。支持 DSH `0.3.0-rc.2` 至 `0.4.x`；已在 DSH `0.4.0-alpha.2` 验证。升级与包名迁移见 `UPGRADE_0.4.md`。
+包名：`@stealthyi/dsh-mermaid-renderer`。支持 DSH `0.3.0-rc.2` 至 `0.4.x`；DSH `0.4.0-alpha.2` 的安装与 Slot 注册已验证，页面渲染与交互仍需人工验收。升级与包名迁移见 `UPGRADE_0.4.md`。
 
 当前 DSH `0.4.0-alpha.2` 安装验证通过：无版本兼容警告，对话、Markdown 内联渲染和工具面板注册均已激活。
 
