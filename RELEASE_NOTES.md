@@ -21,3 +21,12 @@
 ## 验证
 
 发布前执行构建、语法检查和完整回归测试。测试不会替代真实浏览器中的视觉与点击验收，具体步骤见 `ACCEPTANCE.md`。
+
+## 使用限制
+
+- 包名为 `@local/dsh-mermaid-renderer`，`engines.dsh` 为 `^0.3.0-rc.2`。
+- 仅适用于 DSH 0.3 版本线，不兼容 DSH `0.4.0-alpha.2`。
+- DSH 0.4 用户应移除旧 `@local` 安装项，改用 `@stealthyi/dsh-mermaid-renderer@1.1.0-beta.3`。
+- 只渲染 `mermaid` 代码块；`mmd`、普通代码和正文关键字不触发渲染。
+- 外部布局引擎或 Mermaid 扩展包不保证可用，图表内链接不执行。
+- 页面视觉与点击交互需要在真实 DSH 页面人工验收。
