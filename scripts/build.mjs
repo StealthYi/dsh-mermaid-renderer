@@ -11,7 +11,7 @@ const result = await build({
   platform: 'browser',
   format: 'cjs',
   target: ['chrome120'],
-  external: ['react'],
+  external: ['react', '@deepseek-ai/dsh-client-ui-primitives/client'],
   minify: true,
   legalComments: 'eof',
   metafile: true,
@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
     const module = { exports: {} };
     const exports = module.exports;
 ${source}
-    return module.exports.createClientPlugin(require('react'));
+    return module.exports.createClientPlugin(require('react'), require('@deepseek-ai/dsh-client-ui-primitives/client'));
   }
 });
 `

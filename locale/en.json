@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mermaid diagram tool",
-    "description": "Automatically renders mermaid / mmd code blocks in DSH conversations and right-sidebar Markdown previews. Open an .md file to see its diagrams; documents containing Mermaid use this plugin's compatible preview, while other documents keep the native DSH preview. The Mermaid tool card in the right-sidebar guide provides source editing, samples, live preview, fullscreen viewing, SVG/PNG export, and copying as conversation Markdown. Includes light and dark themes, zoom, source-preserving errors, and a real-browser self-test for eight diagram types. Diagram links are not executed, and diagram text has an independent font size with zoom controls. Rendering is local and never calls a model or CDN. Tool drafts stay in this local browser. Disabling the plugin restores the built-in Markdown body."
+    "description": "Automatically renders mermaid code blocks in DSH conversations and right-sidebar Markdown previews. Markdown documents reuse the official DSH Markdown component and replace only mermaid fences with inline diagrams; other content and code retain the official implementation. The Mermaid tool card in the right-sidebar guide provides source editing, samples, live preview, fullscreen viewing, SVG/PNG export, and copying as conversation Markdown. Includes zoom, source-preserving errors, and a real-browser self-test for eight diagram types. Diagram links are not executed, and diagram text has an independent font size with zoom controls. Rendering is local and never calls a model or CDN. Tool drafts stay in this local browser. Disabling the plugin restores the built-in Markdown body."
   },
   "diagram": {
     "label": "Mermaid",
@@ -77,25 +77,7 @@
     "gantt": "Gantt chart",
     "mindmap": "Mindmap"
   },
-  "code": {
-    "label": "Code",
-    "copy": "Copy code",
-    "copied": "Copied",
-    "copyFailed": "Copy failed"
-  },
   "document": {
-    "inlineRenderFailed": "Mermaid inline rendering failed: ",
-    "frontmatter": "Document information",
-    "invalidMarkdown": "Markdown parsing failed; showing the original text",
-    "imageUnavailable": "Image unavailable",
-    "retryImage": "Retry image",
-    "invalidFrontmatter": "Invalid document information; original YAML preserved",
-    "table": "Document table",
-    "taskDone": "Completed",
-    "taskTodo": "Not completed",
-    "openFileFailed": "The document's file link could not be opened",
-    "openLinkFailed": "The external link could not be opened",
-    "anchorNotFound": "The document heading could not be found",
-    "streamingNotice": "The document is still loading; diagrams will render when the read finishes"
+    "inlineRenderFailed": "Mermaid inline rendering failed: "
   }
 }

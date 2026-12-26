@@ -1,5 +1,7 @@
 # DSH Mermaid 图表工具
 
+正式版本为 **1.0.0**；`dev` 分支准备发布 **1.1.0**。版本规则见 `VERSIONING.md`。
+
 一个可安装、可启用的 DSH Web/Desktop 插件，在对话和右侧 Markdown 文件预览中将 Mermaid 代码块渲染为 SVG。
 
 ## 功能
@@ -72,7 +74,7 @@ Mermaid 围栏会先从 Markdown 原文直接识别，不依赖浏览器中的 t
 
 插件使用 DSH 原生的 `conversation.chat.markdown.fence`、`sidebar.right.tab.document` 和右侧标签/指南扩展点，不扫描其他插件的 DOM，不额外扫描会话日志。
 
-DSH 当前不允许业务插件直接导入 Harness Client primitives，因此含 Mermaid 的 Markdown 文档使用本插件的兼容只读渲染器。未含 Mermaid 的文档仍直接显示原生 Markdown 正文。兼容预览支持 GFM 和常见文档内容，但脚注、KaTeX 数学公式、图片灯箱/拖拽及文件链接悬浮预览不保证与原生一致；Mermaid 之外的代码块显示纯文本源码，不附加语法高亮。YAML 集合值可能重新序列化。文档预览不是编辑器。
+Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口只把 `mermaid` 代码块替换为内联图表；其他代码、数学公式、脚注、图片、链接和 YAML 内容继续使用官方实现，不维护第二套 Markdown 渲染器。
 
 如果文档兼容渲染器发生异常，错误边界会回退到 DSH 原生 Markdown，而不会使插件的文档渲染注册失效。
 

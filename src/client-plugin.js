@@ -11,7 +11,7 @@ import { createMermaidEngine } from './renderer.js'
 import { flattenDictionary } from './utils.js'
 import { MermaidGuideIcon, MermaidWorkbench, MermaidWorkbenchTitle } from './workbench.js'
 
-export function createClientPlugin(ReactRuntime = React) {
+export function createClientPlugin(ReactRuntime = React, primitives) {
   const h = ReactRuntime.createElement
   return {
     inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs'],
@@ -28,11 +28,7 @@ export function createClientPlugin(ReactRuntime = React) {
         return h(MermaidFence, { ...props, t, engine })
       }
       const MarkdownBody = createDocumentMarkdownWrapper({
-        ctx, engine, t,
-        openBrowser(url) {
-          if (ctx.sidebarRight?.openTab) ctx.sidebarRight.openTab('browser', { params: { url } })
-          else if (!window.open(url, '_blank', 'noopener,noreferrer')) throw new Error('External browser could not be opened')
-        },
+        ctx, engine, t, primitives,
       })
 
       for (const language of MERMAID_LANGUAGES) {
