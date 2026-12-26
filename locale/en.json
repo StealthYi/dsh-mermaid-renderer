@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mermaid diagram tool",
-    "description": "Automatically renders mermaid code blocks in DSH conversations and right-sidebar Markdown previews. Markdown documents reuse the official DSH Markdown component and replace only mermaid fences with inline diagrams; other content and code retain the official implementation. The Mermaid tool card in the right-sidebar guide provides source editing, samples, live preview, fullscreen viewing, SVG/PNG export, and copying as conversation Markdown. Includes zoom, source-preserving errors, and a real-browser self-test for eight diagram types. Diagram links are not executed, and diagram text has an independent font size with zoom controls. Rendering is local and never calls a model or CDN. Tool drafts stay in this local browser. Disabling the plugin restores the built-in Markdown body."
+    "description": "Automatically renders mermaid code blocks in DSH conversations and right-sidebar Markdown previews. Markdown documents reuse the official DSH Markdown component and replace mermaid fences with inline diagrams. Other content preserves an existing code renderer when available, otherwise using the official implementation. The Mermaid tool card in the right-sidebar guide provides source editing, samples, live preview, fullscreen viewing, SVG/PNG export, and copying as conversation Markdown. Includes zoom, source-preserving errors, and a real-browser self-test for eight diagram types. Diagram links are not executed, and diagram text has an independent font size with zoom controls. Rendering is local and never calls a model or CDN. Tool drafts stay in this local browser. Disabling the plugin restores the built-in Markdown body."
   },
   "diagram": {
     "label": "Mermaid",

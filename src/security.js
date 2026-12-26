@@ -143,18 +143,3 @@ export function rewriteCssIds(source, context, ids) {
   })
   return generate(ast)
 }
-
-export function sanitizeMarkdownHtml(html, windowScope) {
-  const purify = purifyFor(windowScope)
-  if (!purify) return ''
-  return purify.sanitize(String(html ?? ''), {
-    USE_PROFILES: { html: true },
-    FORBID_TAGS: [
-      'style', 'script', 'iframe', 'object', 'embed', 'form', 'input',
-      'button', 'textarea', 'select', 'option', 'link', 'meta', 'base',
-      'video', 'audio', 'source', 'track', 'area',
-    ],
-    FORBID_ATTR: ['style', 'ping', 'srcset'],
-    SAFE_FOR_XML: true,
-  })
-}

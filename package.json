@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-mermaid-renderer",
-  "version": "1.1.0",
+  "version": "1.1.0-beta.2",
   "private": true,
   "description": "在 DSH 对话和 Markdown 文档中本地渲染 Mermaid 图表，提供源码编辑、实时预览和 SVG/PNG 导出的工具面板。",
   "type": "module",
@@ -58,9 +58,7 @@
   "dependencies": {
     "css-tree": "^3.2.1",
     "dompurify": "^3.5.2",
-    "marked": "^16.4.2",
-    "mermaid": "^11.17.2",
-    "yaml": "^2.9.1"
+    "mermaid": "^11.17.2"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

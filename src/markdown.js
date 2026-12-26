@@ -14,7 +14,8 @@ function findOriginalMarkdown(ctx) {
 function OfficialMermaidMarkdownBody({ props, Original, engine, t, primitives }) {
   const { MarkdownDelegateProvider, useMarkdownDelegate, FenceCodeBlock, FenceMathBlock } = primitives
   const existing = useMarkdownDelegate()
-  const codeLabels = {
+  const previousRenderCode = existing.renderCode
+  const codeLabels = React.useMemo(() => ({
     copyLabel: props.t('code.copy'),
     copiedLabel: props.t('code.copied'),
     toolbarLabels: {
@@ -22,8 +23,8 @@ function OfficialMermaidMarkdownBody({ props, Original, engine, t, primitives })
       wrapLabel: props.t('codeBlock.wrap'),
       unwrapLabel: props.t('codeBlock.unwrap'),
     },
-  }
-  const renderCode = fence => {
+  }), [props.t])
+  const renderCode = React.useCallback(fence => {
     if (isMermaidCodeBlock(fence.lang)) {
       return h(MermaidDiagram, {
         code: fence.code,
@@ -33,6 +34,7 @@ function OfficialMermaidMarkdownBody({ props, Original, engine, t, primitives })
         t,
       })
     }
+    if (previousRenderCode) return previousRenderCode(fence)
     if (fence.lang === 'math' && !fence.streaming) return h(FenceMathBlock, { code: fence.code })
     return h(FenceCodeBlock, {
       lang: fence.lang,
@@ -40,8 +42,9 @@ function OfficialMermaidMarkdownBody({ props, Original, engine, t, primitives })
       streaming: fence.streaming,
       labels: codeLabels,
     })
-  }
-  return h(MarkdownDelegateProvider, { ...existing, renderCode }, h(Original, props))
+  }, [codeLabels, engine, previousRenderCode, props.useDocumentPortal, t])
+  const delegate = React.useMemo(() => ({ ...existing, renderCode }), [existing, renderCode])
+  return h(MarkdownDelegateProvider, delegate, h(Original, props))
 }
 
 class DocumentRendererBoundary extends React.Component {

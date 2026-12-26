@@ -7,10 +7,10 @@ import { clampZoom, fitScale, panScrollPosition, wheelZoom } from './utils.js'
 
 const h = React.createElement
 
-export function PluginStyles() {
+export const PluginStyles = React.memo(function PluginStyles() {
   // React 19 hoists/deduplicates this stylesheet and removes it on last unmount.
   return h('style', { href: PLUGIN_STYLE_URL, precedence: 'dsh-mermaid-renderer' }, PLUGIN_CSS)
-}
+})
 
 export function ActionButton({ icon, label, text, disabled, pressed, onClick }) {
   return h('button', {
@@ -20,7 +20,7 @@ export function ActionButton({ icon, label, text, disabled, pressed, onClick }) 
 }
 
 export function DiagramFallback({ code, t }) {
-  return h('div', { className: 'dshmmd-card dshmmd-fallback' },
+  return h('div', { className: 'dshmmd-card' },
     h('div', { className: 'dshmmd-error' },
       h('div', { className: 'dshmmd-error-title' }, h(Icon, { name: 'error' }), t('diagram.failed'))),
     h('pre', { className: 'dshmmd-source', tabIndex: 0 }, code))
@@ -131,7 +131,11 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
   React.useEffect(() => {
     const stage = stageRef.current
     if (!stage) return undefined
-    const measure = () => setAvailableWidth(Math.max(0, stage.clientWidth - 32))
+    const measure = () => {
+      const container = containerRef.current
+      const width = Math.max(0, (container?.clientWidth ?? stage.clientWidth) - 32)
+      setAvailableWidth(previous => Math.abs(previous - width) > 0.5 ? width : previous)
+    }
     measure()
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure)
     observer?.observe(stage)
@@ -396,9 +400,9 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
         stage())) : null)
 }
 
-export function MermaidDiagram(props) {
+export const MermaidDiagram = React.memo(function MermaidDiagram(props) {
   return h(DiagramBoundary, { code: props.code, t: props.t, onRendered: props.onRendered }, h(DiagramBody, props))
-}
+})
 
 export function MermaidFence({ code, streaming, children, useDocumentPortal, t, engine }) {
   // The native Chat fence keeps its normal code block while tokens are arriving.
