@@ -2,12 +2,12 @@
 
 DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图。
 
-当前版本：**1.1.0**。版本规则见 `VERSIONING.md`。
+当前正式版本：**1.0.0**；当前预发布版本：**1.1.0-beta.2**。版本规则见 `VERSIONING.md`。
 
 ## 功能
 
 - 对话中的 ```` ```mermaid ```` 代码块自动内联渲染；流式输出完成后显示图表。
-- Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口只替换 `mermaid` 代码块，其他正文、代码、数学公式、图片、链接和脚注继续使用官方实现。
+- Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口把 `mermaid` 代码块替换为内联图表，非 Mermaid 代码优先保留已有 `renderCode`，未提供时使用官方代码/数学组件；正文、图片、链接和脚注继续使用官方实现。
 - 支持 Mermaid 内置图表，例如流程图、时序图、类图、状态图、ER 图、甘特图、饼图和思维导图。
 - Mermaid 工具面板支持源码编辑、8 类示例、实时预览、本机草稿、复制为对话 Markdown，以及 `.mmd`、SVG、PNG 导出。
 - 支持缩放、适应宽度、全屏查看、`Ctrl + 滚轮`、触控板捏合和放大后右键拖动。
@@ -16,9 +16,9 @@ DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图
 
 ## 安装与启用
 
-在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本插件目录即可安装并启用。它也会出现在插件列表中，名称为 **Mermaid 图表渲染**。
+在 DSH 的 **插件（Plugins）→ 添加插件（Add plugin）** 中选择本插件目录即可安装并启用。它也会出现在插件列表中，名称为 **Mermaid 图表工具**。
 
-构建产物 `client.js` 已包含运行依赖，不需要额外运行 `npm install` 或启动其他服务。安装后若当前页面尚未显示插件，刷新一次即可。
+构建产物 `client.js` 已包含 Mermaid 等运行依赖，DSH 官方 Markdown primitives 由宿主提供；不需要额外运行 `npm install` 或启动其他服务。安装后若当前页面尚未显示插件，刷新一次即可。
 
 ## 使用
 
@@ -57,7 +57,9 @@ flowchart LR
 
 插件使用 DSH 原生的 `conversation.chat.markdown.fence`、`sidebar.right.tab.document` 和右侧标签/指南扩展点，不扫描其他插件的 DOM，不额外扫描会话日志。
 
-Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口只把 `mermaid` 代码块替换为内联图表，不维护第二套 Markdown 渲染器。普通代码、数学公式、脚注、图片、链接和 YAML 内容继续使用官方实现。
+Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口把 `mermaid` 代码块替换为内联图表，不维护第二套 Markdown 渲染器。非 Mermaid 代码优先保留已有 `renderCode`，未提供时使用官方代码/数学组件；正文、图片、链接和 YAML 内容继续使用官方实现。
+
+这项接入使用 `@deepseek-ai/dsh-client-ui-primitives/client`，属于未承诺稳定的 Harness Client 接口。DSH 升级后可能需要适配，因此本版本先以 beta 发布验证。
 
 如果文档级渲染发生异常，错误边界会回退到 DSH 原生 Markdown，并显示错误信息，不会使插件的文档渲染注册失效。
 
@@ -65,8 +67,8 @@ Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `ren
 - 单张图源码上限：100,000 字符；单篇文档源码上限：2,000,000 字符。
 - 使用 Mermaid 内置渲染器；图表内部点击动作和外部链接不执行，请使用 Markdown 正文中的链接。
 - 图内文字采用 14px，可通过缩放调整，与 DSH 正文字号设置独立。
-- 原始 HTML 与 SVG 经过 DOMPurify 处理；SVG 样式经过 CSS 解析和 URL 白名单处理，禁止脚本、外部资源、危险链接和可执行事件。本地图片沿用 DSH 已认证的文件路由和文件权限。
-- 为避免 Mermaid 临时 DOM 加载资源，源码中的 `@import`、非片段 `url(...)`、`img:`、HTML `src/href` 以及 `image()` / `src()` 资源函数会被拒绝。普通 `https://...` 文本标签和 `url(#本地ID)` 可以使用。
+- Mermaid 生成的 SVG 经过 DOMPurify 处理；SVG 样式经过 CSS 解析和 URL 白名单处理，禁止脚本、外部资源、危险链接和可执行事件。Markdown 正文和本地图片使用 DSH 官方实现与文件权限。
+- 为避免 Mermaid 临时 DOM 加载资源，源码中的 `@import`、非片段 `url(...)`、`img:`、HTML `src/href` 以及 `image()` / `src()` / `image-set()` 资源函数会被拒绝。普通 `https://...` 文本标签和 `url(#本地ID)` 可以使用。
 - 图表存在本地内存缓存（最多 48 个结果），插件停用会清空。缓存不会写入会话日志。
 - PNG 导出在本机浏览器 Canvas 中完成，默认以 2 倍尺寸导出，并限制最长边 8192px、总像素 16,000,000；超大图会按上限缩小，也可优先使用 SVG。
 - Mermaid 图内指令不能修改安全等级、HTML 标签、主题 CSS、字体或净化配置。Markdown 图片不发送 Referer，本地图片使用带刷新标记的文件 URL。
@@ -82,7 +84,7 @@ npm run check
 
 - `src/`：Mermaid 渲染、图表控件、官方 Markdown 接入和 DSH 注册代码。
 - `client.js`：可直接安装的内置客户端产物。
-- `test/`：路径、YAML、安全边界、渲染队列、构建清单及真实 Mermaid 解析器测试。
+- `test/`：Mermaid 渲染、安全边界、渲染队列、构建清单及真实 Mermaid 解析器测试。
 - `locale/`：中文和英文界面文案。
 
 自动测试不会冒充浏览器视觉验证。真实页面中的 SVG 绘制、主题外观和点击交互需要在安装后的 DSH 页面确认。

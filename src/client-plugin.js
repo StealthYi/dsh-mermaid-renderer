@@ -14,7 +14,7 @@ import { MermaidGuideIcon, MermaidWorkbench, MermaidWorkbenchTitle } from './wor
 export function createClientPlugin(ReactRuntime = React, primitives) {
   const h = ReactRuntime.createElement
   return {
-    inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs'],
+    inject: ['slots', 'locale', 'sidebarRightTabs'],
     apply(ctx) {
       ctx.effect(() => ctx.locale.register(LOCALE_NS, {
         zh: flattenDictionary(zh),
@@ -42,8 +42,7 @@ export function createClientPlugin(ReactRuntime = React, primitives) {
         }, Fence)), `mermaid: conversation ${language} fence`)
       }
 
-      // Keep the original Markdown menu and render Mermaid inline inside the
-      // native Markdown selection itself.
+      // Reuse the official Markdown component and replace Mermaid fences inline.
       ctx.effect(() => ctx.slots.inject(DOCUMENT_SLOT, () => ctx.slots.register({
         name: DOCUMENT_SLOT,
         key: BUILTIN_MARKDOWN_KEY,

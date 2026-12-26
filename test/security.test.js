@@ -1,12 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { sanitizeCss, sanitizeMarkdownHtml, sanitizeMermaidSvg, rewriteCssIds } from '../src/security.js'
+import { sanitizeCss, sanitizeMermaidSvg, rewriteCssIds } from '../src/security.js'
 
-test('SVG and raw Markdown sanitizers fail closed without a browser DOM', () => {
-  assert.equal(sanitizeMarkdownHtml('<img src=x onerror=alert(1)>'), '')
+test('SVG sanitizer fails closed without a browser DOM', () => {
   assert.equal(sanitizeMermaidSvg('<svg onload="alert(1)"></svg>'), '')
   assert.equal(sanitizeMermaidSvg('<svg></svg>', {}), '')
-  assert.equal(sanitizeMarkdownHtml('<script>alert(1)</script>', {}), '')
 })
 
 test('CSS parses local fragment URLs including Unicode ids', () => {

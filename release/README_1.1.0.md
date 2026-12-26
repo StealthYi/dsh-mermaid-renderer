@@ -1,7 +1,7 @@
-# DSH Mermaid 图表工具 1.1.0 Release
+# DSH Mermaid 图表工具 1.1.0 正式版候选说明（暂未发布）
 
-`dsh-mermaid-renderer-1.1.0.tgz` 是 1.1.0 正式安装包，包含官方 Markdown 组件复用、Mermaid 内联渲染、交互、导出、文档和测试。
+1.1.0 正式安装包暂未发布。当前先发布 `1.1.0-beta.2` 预发布版，验证通过后再生成 `dsh-mermaid-renderer-1.1.0.tgz`。
 
 安装方式：在 DSH 的 **插件 → 添加插件** 中选择解压后的插件目录并启用。
 
-发布说明见 `RELEASE_NOTES_1.1.0.md`，使用说明见 `README.md`。
+后续发布说明见 `RELEASE_NOTES_1.1.0.md`，当前使用说明见 `README.md`。

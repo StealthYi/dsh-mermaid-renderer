@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mermaid 图表工具",
-    "description": "在 DSH 对话和右侧 Markdown 文档预览中自动渲染 mermaid 代码块。Markdown 文档直接复用 DSH 官方 Markdown 组件，只把 mermaid 代码块替换为内联图表，其他正文和代码保持官方实现。在右侧栏的 Mermaid 工具指南卡中可编辑源码、选择示例、实时预览、全屏查看，并导出 SVG/PNG 或复制为对话 Markdown。支持缩放和错误源码保留，并提供 8 类图的真实浏览器功能自检。图表内链接不执行，文字采用独立字号并可缩放。全部本机渲染，不调用模型或 CDN；工具草稿仅保存在本机浏览器。停用插件后恢复 DSH 内置 Markdown 正文。"
+    "description": "在 DSH 对话和右侧 Markdown 文档预览中自动渲染 mermaid 代码块。Markdown 文档直接复用 DSH 官方 Markdown 组件，将 mermaid 代码块替换为内联图表，其他内容优先保留已有代码渲染器，否则使用官方实现。在右侧栏的 Mermaid 工具指南卡中可编辑源码、选择示例、实时预览、全屏查看，并导出 SVG/PNG 或复制为对话 Markdown。支持缩放和错误源码保留，并提供 8 类图的真实浏览器功能自检。图表内链接不执行，文字采用独立字号并可缩放。全部本机渲染，不调用模型或 CDN；工具草稿仅保存在本机浏览器。停用插件后恢复 DSH 内置 Markdown 正文。"
   },
   "diagram": {
     "label": "Mermaid",
