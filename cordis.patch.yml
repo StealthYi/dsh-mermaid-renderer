@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mermaid-renderer
+      name: '@stealthyi/dsh-mermaid-renderer'
+      config: {}
