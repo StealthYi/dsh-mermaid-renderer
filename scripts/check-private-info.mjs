@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const targets = [
@@ -29,18 +30,45 @@ async function filesFor(target) {
   return nested.flat()
 }
 
+function scanText(text, label, allowLicense = false) {
+  for (const pattern of patterns) {
+    const match = pattern.exec(text)
+    if (match) findings.push(label + ': ' + match[0])
+  }
+  if (allowLicense) return
+  const emails = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu) ?? []
+  for (const email of emails) {
+    if (!/@example\.(?:com|org|net)$/iu.test(email)) findings.push(label + ': ' + email)
+  }
+}
+
+function tarEntries(buffer) {
+  const tar = gunzipSync(buffer)
+  const entries = []
+  let offset = 0
+  while (offset + 512 <= tar.length) {
+    const header = tar.subarray(offset, offset + 512)
+    if (header.every(byte => byte === 0)) break
+    const name = header.subarray(0, 100).toString('utf8').replace(/\0.*$/su, '')
+    const prefix = header.subarray(345, 500).toString('utf8').replace(/\0.*$/su, '')
+    const size = Number.parseInt(header.subarray(124, 136).toString('utf8').replace(/\0.*$/su, '').trim(), 8) || 0
+    const type = String.fromCharCode(header[156])
+    const data = tar.subarray(offset + 512, offset + 512 + size)
+    if (type === '0' || type === '\0') entries.push({ name: prefix ? prefix + '/' + name : name, data })
+    offset += 512 + Math.ceil(size / 512) * 512
+  }
+  return entries
+}
+
 const findings = []
 for (const target of targets) {
   for (const file of await filesFor(target)) {
-    if (!/\.(?:js|mjs|json|md|yml|yaml|txt)$/iu.test(file)) continue
-    const text = await readFile(file, 'utf8')
-    for (const pattern of patterns) {
-      const match = pattern.exec(text)
-      if (match) findings.push(path.relative(root, file) + ': ' + match[0])
-    }
-    const emails = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu) ?? []
-    for (const email of emails) {
-      if (!/@example\.(?:com|org|net)$/iu.test(email)) findings.push(path.relative(root, file) + ': ' + email)
+    if (/\.tgz$/iu.test(file)) {
+      for (const entry of tarEntries(await readFile(file))) {
+        scanText(entry.data.toString('utf8'), path.relative(root, file) + ':' + entry.name, entry.name.endsWith('THIRD_PARTY_NOTICES.md'))
+      }
+    } else if (/\.(?:js|mjs|json|md|yml|yaml|txt)$/iu.test(file)) {
+      scanText(await readFile(file, 'utf8'), path.relative(root, file), path.basename(file) === 'THIRD_PARTY_NOTICES.md')
     }
   }
 }
