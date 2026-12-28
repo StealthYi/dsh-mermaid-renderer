@@ -2,11 +2,13 @@
 
 DSH Web/Desktop 插件，在对话和 Markdown 文档中本地渲染 Mermaid 图。
 
-当前正式版本：**1.0.0**；当前预发布版本：**1.1.0-beta.3**。版本规则见 `VERSIONING.md`。
+当前正式版本：**1.1.0**。版本规则见 `VERSIONING.md`，发布说明见 `docs/releases/README.md`。
 
 包名：`@stealthyi/dsh-mermaid-renderer`。支持 DSH `0.3.0-rc.2` 至 `0.4.x`；DSH `0.4.0-alpha.2` 的安装与 Slot 注册已验证，页面渲染与交互仍需人工验收。升级与包名迁移见 `UPGRADE_0.4.md`。
 
 当前 DSH `0.4.0-alpha.2` 安装验证通过：无版本兼容警告，对话、Markdown 内联渲染和工具面板注册均已激活。
+
+AI 开发与维护请先阅读 `AGENT.md`。
 
 ## 功能
 
@@ -51,11 +53,13 @@ flowchart LR
 
 ### 图表操作
 
+图表外框采用白色背景、浅灰色细边框和中性灰文字/图标，接近 PlantUML 示例配色。顶部放置源码、复制、SVG 和 PNG 操作，底部放置缩小、缩放比例、放大、适应宽度和全屏查看。图表内部 SVG 与配色不变。
+
 - **Ctrl + 滚轮**：鼠标滚轮每格增加或减少 10 个百分点；触控板捏合保持平滑缩放。
 - **放大后按住右键拖动**：平移查看，拖动时不弹出右键菜单。
-- **源码 / 图表**：切换原始源码和图表。
+- **源码 / 图表**：切换原始源码和图表；旁边提供复制源码、SVG 和 PNG 导出。
 - **适应宽度**：恢复适合容器的尺寸。
-- **全屏查看**：按 `Escape` 退出并恢复焦点。
+- **全屏查看**：按 `Escape` 退出并恢复焦点；全屏外框同样使用白底、浅灰边框和中性灰控制。
 
 ## 实现与限制
 
@@ -63,7 +67,7 @@ flowchart LR
 
 Markdown 文档直接复用 DSH 官方 Markdown 组件。插件通过官方 `renderCode` 接口把 `mermaid` 代码块替换为内联图表，不维护第二套 Markdown 渲染器。非 Mermaid 代码优先保留已有 `renderCode`，未提供时使用官方代码/数学组件；正文、图片、链接和 YAML 内容继续使用官方实现。
 
-这项接入使用 `@deepseek-ai/dsh-client-ui-primitives/client`，属于未承诺稳定的 Harness Client 接口。DSH 升级后可能需要适配，因此本版本先以 beta 发布验证。
+这项接入使用 `@deepseek-ai/dsh-client-ui-primitives/client`，属于未承诺稳定的 Harness Client 接口。1.1.0 已在当前 DSH 验证，后续 DSH 升级仍可能需要适配。
 
 如果文档级渲染发生异常，错误边界会回退到 DSH 原生 Markdown，并显示错误信息，不会使插件的文档渲染注册失效。
 
@@ -84,6 +88,7 @@ cd dsh-mermaid-renderer
 npm install
 npm run build
 npm run check
+npm run check:private
 ```
 
 - `src/`：Mermaid 渲染、图表控件、官方 Markdown 接入和 DSH 注册代码。

@@ -1,15 +1,15 @@
 import React from 'react'
-import { PLUGIN_STYLE_URL } from './constants.js'
 import { Icon } from './icons.js'
 import { PLUGIN_CSS } from './styles.js'
 import { paletteFromElement, namespaceSvgRoot } from './renderer.js'
+import { downloadBlob, exportSvgPng } from './export.js'
 import { clampZoom, fitScale, panScrollPosition, wheelZoom } from './utils.js'
 
 const h = React.createElement
 
 export const PluginStyles = React.memo(function PluginStyles() {
-  // React 19 hoists/deduplicates this stylesheet and removes it on last unmount.
-  return h('style', { href: PLUGIN_STYLE_URL, precedence: 'dsh-mermaid-renderer' }, PLUGIN_CSS)
+  // Keep the style text owned by React so HMR updates do not retain stale CSS.
+  return h('style', { 'data-dshmmd-styles': '' }, PLUGIN_CSS)
 })
 
 export function ActionButton({ icon, label, text, disabled, pressed, onClick }) {
@@ -73,6 +73,7 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
   onRenderedRef.current = onRendered
   const [state, setState] = React.useState({ status: 'loading' })
   const [rendering, setRendering] = React.useState(false)
+  const [exportingPng, setExportingPng] = React.useState(false)
   const [showSource, setShowSource] = React.useState(false)
   const [zoom, setZoom] = React.useState(null)
   const [availableWidth, setAvailableWidth] = React.useState(0)
@@ -207,6 +208,22 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
       })
     } catch {
       notify('diagram.downloadFailed')
+    }
+  }
+  const downloadPng = async () => {
+    if (!hasDiagram || exportingPng) return
+    setExportingPng(true)
+    notify('diagram.exportingPng')
+    try {
+      const blob = await exportSvgPng(state.svg, state.width, state.height, {
+        background: state.background, windowScope: window,
+      })
+      downloadBlob(blob, 'mermaid-diagram.png', window)
+      notify('diagram.pngStarted')
+    } catch {
+      notify('diagram.pngFailed')
+    } finally {
+      setExportingPng(false)
     }
   }
 
@@ -376,9 +393,8 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
           onClick: () => setShowSource(value => !value),
         }),
         h(ActionButton, { icon: 'copy', label: t('diagram.copy'), onClick: copySource }),
-        h(ActionButton, { icon: 'download', label: t('diagram.download'), disabled: !hasDiagram, onClick: downloadSvg }),
-        h('span', { className: 'dshmmd-separator', 'aria-hidden': true }),
-        zoomActions(true))),
+        h(ActionButton, { icon: 'download', label: t('diagram.download'), text: 'SVG', disabled: !hasDiagram, onClick: downloadSvg }),
+        h(ActionButton, { icon: 'download', label: t('diagram.downloadPng'), text: exportingPng ? '…' : 'PNG', disabled: !hasDiagram || exportingPng, onClick: downloadPng }))),
     notice ? h('div', { className: 'dshmmd-notice', role: 'status', 'aria-live': 'polite' }, t(notice)) : null,
     hasError ? h('div', { className: 'dshmmd-error', role: 'alert' },
       h('div', { className: 'dshmmd-error-title' }, h(Icon, { name: 'error' }), t(state.kind === 'empty' ? 'diagram.empty' : state.kind === 'tooLarge' ? 'diagram.tooLarge' : state.kind === 'externalResources' ? 'diagram.externalResourcesBlocked' : 'diagram.failed')),
@@ -390,6 +406,8 @@ function DiagramBody({ code, streaming = false, visible = true, engine, useDocum
         : h('div', { className: 'dshmmd-state', role: 'status', 'aria-busy': rendering },
           rendering ? h('span', { className: 'dshmmd-spinner', 'aria-hidden': true }) : h(Icon, { name: 'diagram' }),
           h('span', null, t(isWaiting ? 'diagram.waiting' : 'diagram.loading'))),
+    hasDiagram ? h('div', { className: 'dshmmd-footer' },
+      h('div', { className: 'dshmmd-actions' }, zoomActions(true))) : null,
     visible && expanded && Portal && hasDiagram ? h(Portal, { onKeyDownCapture: handleDialogKey },
       h('div', { className: 'dshmmd-lightbox', role: 'dialog', 'aria-modal': true, 'aria-label': t('diagram.fullScreen'), ref: lightboxRef },
         h(PluginStyles),

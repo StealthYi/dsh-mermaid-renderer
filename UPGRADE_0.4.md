@@ -27,3 +27,5 @@
 4. Mermaid 工具面板、缩放、右键拖动和导出正常。
 
 当前 DSH `0.4.0-alpha.2` 已完成安装验证：插件无兼容警告，对话 `mermaid`、Markdown 内联渲染层和 Mermaid 工具三个 Slot 均为激活状态。页面视觉与点击交互仍需人工确认。
+
+1.1.0 正式版沿用上述兼容范围，包名保持 `@stealthyi/dsh-mermaid-renderer`。

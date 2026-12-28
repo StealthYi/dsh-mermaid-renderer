@@ -1,6 +1,6 @@
 {
   "name": "@stealthyi/dsh-mermaid-renderer",
-  "version": "1.1.0-beta.3",
+  "version": "1.1.0",
   "private": true,
   "description": "在 DSH 对话和 Markdown 文档中本地渲染 Mermaid 图表，提供源码编辑、实时预览和 SVG/PNG 导出的工具面板。",
   "type": "module",
@@ -26,19 +26,17 @@
     "examples",
     "THIRD_PARTY_NOTICES.md",
     "ACCEPTANCE.md",
-    "RELEASE_NOTES.md",
-    "RELEASE_NOTES_1.1.0.md",
-    "BETA_NOTES.md",
     "VERSIONING.md",
     "UPGRADE_0.4.md",
-    "RELEASE_NOTES_1.1.0-beta.3.md",
-    "RELEASE_NOTES_1.1.0-beta.2.md",
+    "AGENT.md",
+    "docs",
     "icon.svg"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js",
-    "check": "npm run build && node --check index.js && node --check client.js && npm test"
+    "check": "npm run build && node --check index.js && node --check client.js && npm test && npm run check:private",
+    "check:private": "node scripts/check-private-info.mjs"
   },
   "dsh": {
     "bundle": {

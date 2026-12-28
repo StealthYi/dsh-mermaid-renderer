@@ -8,7 +8,6 @@ export const WORKBENCH_KIND = 'mermaid-workbench'
 export const WORKBENCH_TAB_SLOT = 'sidebar.right.pane.tab'
 export const MAX_SOURCE_LENGTH = 100_000
 export const MAX_DOCUMENT_LENGTH = 2_000_000
-export const PLUGIN_STYLE_URL = '@stealthyi/dsh-mermaid-renderer/styles'
 export const MERMAID_LANGUAGES = ['mermaid']
 
 export function languageWord(value) {

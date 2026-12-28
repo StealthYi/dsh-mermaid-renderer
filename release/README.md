@@ -4,4 +4,4 @@
 
 安装方式：在 DSH 的 **插件 → 添加插件** 中选择解压后的插件目录并启用。
 
-发布说明见包内 `RELEASE_NOTES.md`，使用说明见 `README.md`，验收矩阵见 `ACCEPTANCE.md`。
+发布说明见包内 `docs/releases/1.0.0.md`，使用说明见 `README.md`，验收矩阵见 `ACCEPTANCE.md`。
