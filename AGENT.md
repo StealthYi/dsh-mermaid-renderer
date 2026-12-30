@@ -21,6 +21,7 @@
 - `src/workbench.js`：源码编辑、示例、自检和本机草稿。
 - `src/styles.js`：图表外框和工具面板样式。
 - `docs/releases/`：按版本号归档的发布说明，不放根目录。
+- `research/mermaid/`：开发调试和检查工具，不进入正式安装包。
 
 ## 不可破坏的渲染规则
 

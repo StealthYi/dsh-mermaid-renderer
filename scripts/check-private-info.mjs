@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const targets = [
-  'src', 'scripts', 'test', 'docs', 'examples', 'release', 'beta',
+  'src', 'scripts', 'test', 'docs', 'examples', 'release', 'beta', 'research',
   'README.md', 'ACCEPTANCE.md', 'AGENT.md', 'UPGRADE_0.4.md', 'VERSIONING.md',
   'package.json', 'package-lock.json', 'cordis.patch.yml', 'index.js', 'client.js', 'locale',
 ]
